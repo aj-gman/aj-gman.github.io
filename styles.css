@@ -240,6 +240,8 @@ footer {
   height: 100%;
   opacity: 1;
 }
+.hunter-btn { color: #5b9a9a; border-color: #2f6f6f; }
+
 
 @media (prefers-reduced-motion: reduce) {
   .vampire-btn:hover {
@@ -254,3 +256,4 @@ footer {
   95% { clip-path: inset(0 0 0 40%); transform: translateX(5px); }
   98% { clip-path: inset(0 30% 0 30%); transform: translateY(-3px); }
 }
+
