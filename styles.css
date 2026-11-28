@@ -240,7 +240,104 @@ footer {
   height: 100%;
   opacity: 1;
 }
-.hunter-btn { color: #5b9a9a; border-color: #2f6f6f; }
+/* Hunter button: backlit venetian blinds with a travelling press (hover/focus) */
+.hunter-btn {
+  color: #5b9a9a;
+  border-color: #2f6f6f;
+  position: relative;
+  overflow: hidden;
+  letter-spacing: 0.04em;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+.hunter-btn .hunter-fx {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+.hunter-btn:hover .hunter-fx,
+.hunter-btn:focus-visible .hunter-fx { opacity: 1; }
+.hunter-btn:hover,
+.hunter-btn:focus-visible { background: #0b0f11; animation: hunterBorderGlow 4.32s ease-in-out infinite; }
+.hunter-btn .backlight {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 59% 119% at 50% 45%,
+    rgba(225, 248, 243, 0.75) 0%, rgba(172, 222, 214, 0.55) 35%,
+    rgba(80, 120, 116, 0.3) 65%, rgba(24, 34, 34, 0.12) 100%);
+  background-size: 260% 100%;
+  animation: hunterLightSweep 1.44s ease-in-out infinite;
+  animation-play-state: paused;
+}
+.hunter-btn .blinds { position: absolute; inset: -24px -30px; perspective: 260px; }
+.hunter-btn .slat {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 15px;
+  transform-origin: 50% 0;
+  transform-style: preserve-3d;
+  animation: hunterTilt 4.32s ease-in-out infinite;
+  animation-delay: var(--td, 0ms);
+  animation-play-state: paused;
+}
+.hunter-btn .segL, .hunter-btn .segC, .hunter-btn .segR {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: linear-gradient(to bottom, #232c2f 0%, #10161a 55%, #05080a 100%);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.55);
+  animation-duration: 4.32s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-delay: var(--bd, 0ms);
+  animation-play-state: paused;
+}
+.hunter-btn .segL { left: 0; width: 39.5%; transform-origin: 0 50%; animation-name: hunterBendL; }
+.hunter-btn .segC { left: 38.5%; width: 23%; animation-name: hunterBendC; }
+.hunter-btn .segR { right: 0; width: 39.5%; transform-origin: 100% 50%; animation-name: hunterBendR; }
+.hunter-btn .scrim {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 70% 75% at 50% 50%,
+    rgba(6, 10, 12, 0.65) 0%, rgba(6, 10, 12, 0.3) 60%, rgba(6, 10, 12, 0) 100%);
+}
+.hunter-btn .label { position: relative; display: inline-block; }
+.hunter-btn .label .dim { color: #5b9a9a; text-shadow: none; }
+.hunter-btn:hover .label .dim, .hunter-btn:focus-visible .label .dim { text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8); }
+.hunter-btn .label .lit {
+  position: absolute;
+  inset: 0;
+  color: #d9f2ee;
+  text-shadow: 0 0 12px rgba(190, 235, 230, 0.6);
+  opacity: 0;
+}
+.hunter-btn:hover .label .lit, .hunter-btn:focus-visible .label .lit { animation: hunterLabelPulse 4.32s ease-in-out infinite; }
+.hunter-btn:hover .backlight, .hunter-btn:focus-visible .backlight,
+.hunter-btn:hover .slat, .hunter-btn:focus-visible .slat,
+.hunter-btn:hover .segL, .hunter-btn:hover .segC, .hunter-btn:hover .segR,
+.hunter-btn:focus-visible .segL, .hunter-btn:focus-visible .segC, .hunter-btn:focus-visible .segR { animation-play-state: running; }
+
+@keyframes hunterTilt { 0%, 100% { transform: rotateX(60deg); } 50% { transform: rotateX(28deg); } }
+@keyframes hunterBendC {
+  0%, 100% { transform: translateY(0); filter: brightness(1); }
+  7%, 24% { transform: translateY(-10px); filter: brightness(1.7); }
+  31% { transform: translateY(0); filter: brightness(1); }
+}
+@keyframes hunterBendL { 0%, 100% { transform: rotate(0deg); } 7%, 24% { transform: rotate(-3.2deg); } 31% { transform: rotate(0deg); } }
+@keyframes hunterBendR { 0%, 100% { transform: rotate(0deg); } 7%, 24% { transform: rotate(3.2deg); } 31% { transform: rotate(0deg); } }
+@keyframes hunterLightSweep { 0%, 100% { background-position: 0% 0; } 50% { background-position: 100% 0; } }
+@keyframes hunterLabelPulse { 0%, 100% { opacity: 0.9; } 50% { opacity: 0.12; } }
+@keyframes hunterBorderGlow { 0%, 100% { border-color: #6fb8b2; } 50% { border-color: #2f6f6f; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .hunter-btn:hover, .hunter-btn:focus-visible,
+  .hunter-btn .backlight, .hunter-btn .slat, .hunter-btn .segL, .hunter-btn .segC, .hunter-btn .segR,
+  .hunter-btn:hover .label .lit, .hunter-btn:focus-visible .label .lit { animation: none; }
+  .hunter-btn .slat { transform: rotateX(62deg); }
+  .hunter-btn:hover, .hunter-btn:focus-visible { border-color: #4f8f8a; }
+}
 
 
 @media (prefers-reduced-motion: reduce) {
